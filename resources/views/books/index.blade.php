@@ -4,6 +4,18 @@
 
 @section('content')
 
+@if(session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
+
+@if(session('error'))
+    <div class="alert alert-danger">
+        {{ session('error') }}
+    </div>
+@endif
+
 <div class="d-flex justify-content-between mb-4">
 
     <h2>Data Buku</h2>
@@ -54,7 +66,7 @@
                         @csrf
                         @method('DELETE')
 
-                        <button class="btn btn-danger btn-sm">
+                        <button type="submit" class="btn btn-danger btn-sm">
                             Hapus
                         </button>
 

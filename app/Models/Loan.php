@@ -9,7 +9,10 @@ class Loan extends Model
 {
     protected $fillable = [
         'user_id',
+        'nama_peminjam',
         'book_id',
+        'tanggal_pinjam',
+        'tanggal_kembali',
         'loan_date',
         'due_date',
         'returned_at',
@@ -21,9 +24,11 @@ class Loan extends Model
     ];
 
     protected $casts = [
-        'loan_date'   => 'datetime',
-        'due_date'    => 'datetime',
-        'returned_at' => 'datetime',
+        'tanggal_pinjam'  => 'date',
+        'tanggal_kembali' => 'date',
+        'loan_date'       => 'datetime',
+        'due_date'        => 'datetime',
+        'returned_at'     => 'datetime',
     ];
 
     public function user()
@@ -56,10 +61,10 @@ class Loan extends Model
 
     /**
      * Hitung estimasi atau denda final berdasarkan status.
-     * Contoh tarif telat: Rp2.000 / hari.
-     * Contoh tarif hilang: harga buku (fallback Rp50.000 jika harga buku kosong).
+     * Tarif telat default: Rp2.000 / hari.
+     * Tarif hilang default: harga buku (fallback Rp50.000 jika harga buku kosong).
      */
-    public function calculateFine(string $targetStatus = null, int $dailyLateFee = 2000, int $lostFallbackFee = 50000): array
+    public function calculateFine(?string $targetStatus = null, int $dailyLateFee = 2000, int $lostFallbackFee = 50000): array
     {
         $status = $targetStatus ?? $this->status;
 

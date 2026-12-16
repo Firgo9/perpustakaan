@@ -9,6 +9,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('loans', function (Blueprint $table) {
+            if (!Schema::hasColumn('loans', 'user_id')) {
+                $table->foreignId('user_id')
+                    ->nullable()
+                    ->after('id')
+                    ->constrained('users')
+                    ->nullOnDelete();
+            }
+
+            if (!Schema::hasColumn('loans', 'loan_date')) {
+                $table->dateTime('loan_date')->nullable();
+            }
+
             if (!Schema::hasColumn('loans', 'due_date')) {
                 $table->dateTime('due_date')->nullable();
             }
@@ -42,7 +54,13 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('loans', function (Blueprint $table) {
+            if (Schema::hasColumn('loans', 'user_id')) {
+                $table->dropForeign(['user_id']);
+                $table->dropColumn('user_id');
+            }
+
             $columns = [
+                'loan_date',
                 'due_date',
                 'returned_at',
                 'status',

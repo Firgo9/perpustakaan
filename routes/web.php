@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -8,8 +7,12 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\LoanController;
 use App\Http\Controllers\MembershipController;
 
-// Halaman awal
-Route::get('/welcome', function () {
+// Halaman awal: tampilkan welcome jika belum login, atau dashboard jika sudah login
+Route::get('/', function () {
+    if (auth()->check()) {
+        return app(DashboardController::class)->index();
+    }
+
     return view('welcome');
 })->name('welcome');
 
@@ -28,7 +31,7 @@ Route::post('/register', [AuthController::class, 'register'])
 Route::middleware('auth')->group(function () {
 
     // Dashboard semua akun
-    Route::get('/', [DashboardController::class, 'index'])
+    Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
     // Semua akun boleh melihat buku
@@ -43,18 +46,15 @@ Route::middleware('auth')->group(function () {
 
     });
 
-    // Petugas dan Admin mengelola peminjaman
+    // Daftar peminjaman bisa dilihat petugas, admin, dan siswa
     Route::middleware('role:petugas,admin,siswa')->group(function () {
 
         Route::get('/loans', [LoanController::class, 'index'])
             ->name('loans.index');
 
-        Route::patch('/loans/{loan}/kembali', [LoanController::class, 'kembali'])
-            ->name('loans.kembali');
-
     });
 
-    // Siswa mengajukan peminjaman dan mengakses membership
+    // Khusus Siswa: ajukan pinjam, kembalikan buku, tandai hilang, dan membership
     Route::middleware('role:siswa')->group(function () {
 
         Route::get('/loans/create', [LoanController::class, 'create'])
@@ -62,6 +62,12 @@ Route::middleware('auth')->group(function () {
 
         Route::post('/loans', [LoanController::class, 'store'])
             ->name('loans.store');
+
+        Route::patch('/loans/{loan}/kembali', [LoanController::class, 'kembali'])
+            ->name('loans.kembali');
+
+        Route::patch('/loans/{loan}/hilang', [LoanController::class, 'hilang'])
+            ->name('loans.hilang');
 
         Route::get('/membership', [MembershipController::class, 'index'])
             ->name('membership.index');

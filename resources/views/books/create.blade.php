@@ -1,72 +1,126 @@
+
 @extends('layouts.app')
 
 @section('title', 'Tambah Buku')
 
 @section('content')
 
-<h2>Tambah Buku</h2>
+<div class="container-fluid">
 
-<div class="card p-4 mt-3">
+    <h2 class="mb-3">Tambah Buku</h2>
 
-    <form action="{{ route('books.store') }}" method="POST">
+    <p class="text-muted">
+        Silakan isi formulir berikut untuk menambahkan buku baru.
+    </p>
 
-        @csrf
-
-        <div class="mb-3">
-            <label>Judul Buku</label>
-            <input type="text" name="judul"
-                   class="form-control" required>
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <strong>Terjadi kesalahan!</strong>
+            <ul class="mb-0 mt-2">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
         </div>
+    @endif
 
-        <div class="mb-3">
-            <label>Nama Penulis</label>
-            <input type="text" name="penulis"
-                   class="form-control" required>
-        </div>
+    <div class="card border-0 shadow-sm p-4 mt-3">
 
-        <div class="mb-3">
-            <label>Stok Buku</label>
-            <input type="number" name="stok"
-                   class="form-control" min="0" required>
-        </div>
-            
+        <form action="{{ route('books.store') }}" method="POST">
 
-<div class="mb-3">
+            @csrf
 
-    <label class="form-label">
-        Jenis Buku
-    </label>
+            <!-- Judul Buku -->
+            <div class="mb-3">
+                <label class="form-label">Judul Buku</label>
 
-    <div class="form-check">
-        <input type="hidden"
-               name="membership_only"
-               value="0">
+                <input
+                    type="text"
+                    name="judul"
+                    class="form-control"
+                    placeholder="Masukkan judul buku"
+                    value="{{ old('judul') }}"
+                    required>
+            </div>
 
-        <input class="form-check-input"
-               type="checkbox"
-               name="membership_only"
-               value="1"
-               id="membership_only">
+            <!-- Nama Penulis -->
+            <div class="mb-3">
+                <label class="form-label">Nama Penulis</label>
 
-        <label class="form-check-label"
-               for="membership_only">
+                <input
+                    type="text"
+                    name="penulis"
+                    class="form-control"
+                    placeholder="Masukkan nama penulis"
+                    value="{{ old('penulis') }}"
+                    required>
+            </div>
 
-            Khusus Membership
-        </label>
+            <!-- Stok Buku -->
+            <div class="mb-3">
+                <label class="form-label">Stok Buku</label>
+
+                <input
+                    type="number"
+                    name="stok"
+                    class="form-control"
+                    placeholder="Masukkan jumlah stok"
+                    min="0"
+                    value="{{ old('stok') }}"
+                    required>
+            </div>
+
+            <!-- Jenis Buku -->
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Jenis Buku
+                </label>
+
+                <div class="form-check">
+
+                    <input
+                        type="hidden"
+                        name="membership_only"
+                        value="0">
+
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        name="membership_only"
+                        value="1"
+                        id="membership_only"
+                        {{ old('membership_only') == '1' ? 'checked' : '' }}>
+
+                    <label
+                        class="form-check-label"
+                        for="membership_only">
+
+                        Khusus Membership
+                    </label>
+
+                </div>
+
+                <small class="text-muted">
+                    Centang jika buku hanya boleh dipinjam oleh anggota Membership.
+                </small>
+
+            </div>
+
+            <!-- Tombol -->
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save"></i>
+                Simpan Buku
+            </button>
+
+            <a href="{{ route('books.index') }}"
+               class="btn btn-secondary">
+                Kembali
+            </a>
+
+        </form>
+
     </div>
-
-</div>
-
-        <button class="btn btn-primary">
-            Simpan
-        </button>
-
-        <a href="{{ route('books.index') }}"
-           class="btn btn-secondary">
-            Kembali
-        </a>
-
-    </form>
 
 </div>
 

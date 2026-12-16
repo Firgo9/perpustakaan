@@ -42,7 +42,7 @@
     <div class="row">
         <div class="col-md-2 sidebar d-flex flex-column justify-content-between">
             <div>
-                <h4 class="text-white mb-4">📚 Perpustakaan Hijau</h4>
+                <h4 class="text-white mb-4">📚 Perpustakaan Digital</h4>
                 <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a>
                 <a href="{{ route('books.index') }}" class="{{ request()->routeIs('books.*') ? 'active' : '' }}">Data Buku</a>
                 <a href="{{ route('loans.index') }}" class="{{ request()->routeIs('loans.*') ? 'active' : '' }}">Peminjaman</a>

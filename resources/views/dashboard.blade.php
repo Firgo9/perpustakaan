@@ -4,7 +4,7 @@
 
 @section('content')
 
-<h2>Perpustakaan Hijau</h2>
+<h2>Perpustakaan Digital</h2>
 
 <p>
 Selamat datang, {{ auth()->user()->name }}!
